@@ -148,3 +148,17 @@ Projet réalisé dans le cadre d'un travail pratique de développement mobile av
 
 **Nom du projet :** Travel Explorer  
 **Version :** 1.0.0
+
+## 9. Captures d'écran de l'application
+
+### Écran Explorer
+![Écran Explorer](screenshots/Explore.png)
+
+### Détails d'un pays et météo
+![Détails d'un pays](screenshots/detaille.png)
+
+### Mes voyages
+![Mes voyages](screenshots/My_Trip.png)
+
+### Comparaison de deux pays
+![Comparaison de pays](screenshots/Comparaison.png)
