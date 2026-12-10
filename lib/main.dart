@@ -153,7 +153,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     const SizedBox(height: 12),
 
                     DropdownButtonFormField<String>(
-                      value: provider.selectedRegion,
+                      initialValue: provider.selectedRegion,
                       decoration: InputDecoration(
                         labelText: 'Filtrer par région',
                         prefixIcon: const Icon(Icons.public),

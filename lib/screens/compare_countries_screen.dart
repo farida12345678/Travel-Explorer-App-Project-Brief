@@ -302,7 +302,7 @@ class _CompareCountriesScreenState
     }).toList();
 
     return DropdownButtonFormField<Country>(
-      value: value,
+      initialValue: value,
       isExpanded: true,
       decoration: InputDecoration(
         labelText: label,

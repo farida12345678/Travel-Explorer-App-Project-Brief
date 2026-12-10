@@ -2,7 +2,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/country.dart';
-
+import 'package:flutter/foundation.dart';
 class CountryService {
   static const String baseUrl =
       'https://api.restcountries.com/countries/v5';
@@ -15,8 +15,8 @@ class CountryService {
     if (apiKey.isEmpty) {
       throw Exception('Clé API manquante.');
     }
-    print('Clé API présente : ${apiKey.isNotEmpty}');
-    print('Longueur de la clé : ${apiKey.length}');
+    debugPrint('Clé API présente : ${apiKey.isNotEmpty}');
+    debugPrint('Longueur de la clé : ${apiKey.length}');
 
     final List<Country> countries = [];
 
@@ -49,16 +49,16 @@ class CountryService {
         final List<dynamic> objects =
         decoded['data']['objects'];
 
-        print('Nom du premier pays : ${objects.first['names']}');
-        print('Données du drapeau : ${objects.first['flag']}');
+        debugPrint('Nom du premier pays : ${objects.first['names']}');
+        debugPrint('Données du drapeau : ${objects.first['flag']}');
 
         countries.addAll(
           objects.map(
                 (json) => Country.fromJson(json),
           ),
         );
-        print('Drapeau récupéré : ${countries.last.flag}');
-        print('URL du premier drapeau : ${countries.first.flag}');
+        debugPrint('Drapeau récupéré : ${countries.last.flag}');
+        debugPrint('URL du premier drapeau : ${countries.first.flag}');
 
         final bool hasMore =
             decoded['data']['meta']['more'] == true;
