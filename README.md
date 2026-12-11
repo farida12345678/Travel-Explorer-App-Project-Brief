@@ -85,18 +85,14 @@ Projet réalisé dans le cadre d'un travail de développement mobile avec Flutte
 
 ## 📸 Aperçu de l'application
 
-### 1. Explore – Découverte des pays
+### Explore – Découverte des pays
+![Explore](./screenshots/Explore.png)
 
-![Écran Explore](./screenshot/Explore.png)
+### Comparaison des pays
+![Comparaison](./screenshots/Comparaison.png)
 
-### 2. Comparaison des pays
+### Détails d'un pays
+![Détails](./screenshots/detaille.png)
 
-![Écran Comparaison](./screenshot/Comparaison.png)
-
-### 3. Détails d'un pays
-
-![Écran Détails](./screenshot/detaille.png)
-
-### 4. My Trip – Mes voyages
-
-![Écran My Trip](./screenshot/My_Trip.png)
+### My Trip – Mes voyages
+![My Trip](./screenshots/My_Trip.png)
