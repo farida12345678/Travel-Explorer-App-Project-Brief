@@ -81,3 +81,22 @@ Projet réalisé dans le cadre d'un travail de développement mobile avec Flutte
 
 **Nom du projet :** Explorateur de voyages  
 **Technologies principales :** Flutter et Dart
+
+
+## 📸 Aperçu de l'application
+
+### 1. Explore – Découverte des pays
+
+![Écran Explore](screenshot/Explore.png)
+
+### 2. Comparaison des pays
+
+![Écran Comparaison](screenshot/Comparaison.png)
+
+### 3. Détails d'un pays
+
+![Écran Détails](screenshot/detaille.png)
+
+### 4. My Trip – Mes voyages
+
+![Écran My Trip](screenshot/My_Trip.png)
