@@ -1,164 +1,83 @@
-# Travel Explorer 🌍
+# 🌍 Explorateur de voyages
 
-## 1. Présentation du projet
+## 📌 Présentation du projet
 
-**Travel Explorer** est une application mobile développée avec Flutter permettant aux utilisateurs de découvrir différents pays du monde, de consulter leurs informations essentielles, de connaître leur météo actuelle et de comparer plusieurs destinations.
+**Explorateur de voyages** est une application mobile développée avec **Flutter et Dart**. Elle permet de consulter des informations sur différents pays à partir de données récupérées depuis une API REST.
 
-L'application facilite la découverte de destinations et permet d'enregistrer ses pays préférés dans une liste personnelle.
+Le projet a pour objectif de faciliter la découverte des pays grâce à leurs informations et à leurs drapeaux.
 
-## 2. Fonctionnalités principales
+## 🛠️ Technologies utilisées
 
-- **Explorer les pays :** affichage des pays avec leurs drapeaux, noms et capitales.
-- **Recherche :** rechercher un pays par son nom.
-- **Filtrage :** filtrer les pays selon leur région géographique.
-- **Détails d'un pays :** consulter sa capitale, sa région, sa population, sa monnaie et ses coordonnées GPS.
-- **Météo :** consulter la température, la température ressentie, l'humidité et la vitesse du vent.
-- **Favoris :** ajouter ou retirer des pays de ses favoris.
-- **Mes voyages :** retrouver les destinations enregistrées.
-- **Comparaison :** comparer deux pays selon leurs informations et leur météo.
+- **Flutter** : développement de l'interface de l'application.
+- **Dart** : langage de programmation.
+- **API REST Flagdex** : récupération des données des pays.
+- **HTTP** : communication avec l'API.
+- **Provider** : gestion de l'état de l'application.
+- **Shared Preferences** : stockage local des préférences.
+- **FlagCDN** : affichage des drapeaux au format PNG.
 
-## 3. Technologies utilisées
+## 🌐 API utilisée
 
-| Technologie | Utilisation |
-|---|---|
-| Flutter | Développement de l'application |
-| Dart | Langage de programmation |
-| REST Countries API | Récupération des informations des pays |
-| Open-Meteo API | Récupération des données météorologiques |
-| Provider | Gestion de l'état |
-| SharedPreferences | Sauvegarde locale des favoris |
-| HTTP | Communication avec les API |
+L'application récupère les données des pays depuis l'API Flagdex :
 
-## 4. Architecture du projet
+https://flagdex.net/api/v1/countries.json
 
-```text
-lib/
-├── models/
-│   ├── country.dart
-│   └── weather.dart
-├── providers/
-│   └── country_provider.dart
-├── services/
-│   ├── country_service.dart
-│   └── weather_service.dart
-├── screens/
-│   ├── country_detail_screen.dart
-│   ├── my_trips_screen.dart
-│   └── compare_countries_screen.dart
-└── main.dart
+Les données reçues sont au format JSON et sont traitées afin de les rendre utilisables dans l'application.
 
-test/
-└── widget_test.dart
-```
+Les drapeaux sont affichés à partir d'images PNG fournies par FlagCDN.
 
-## 5. Installation et lancement
+## 📂 Organisation du projet
 
-### Prérequis
+Le dossier `lib` contient les principaux fichiers de l'application :
+
+- `models/` : définition des modèles de données, notamment le modèle Country.
+- `services/` : communication avec l'API et récupération des données.
+- `providers/` : gestion de l'état et des données de l'application.
+- `screens/` : écrans de l'application.
+- `widgets/` : composants réutilisables de l'interface.
+
+## ⚙️ Installation et exécution
+
+### 1. Prérequis
 
 - Flutter installé.
 - Dart installé.
-- Android Studio.
-- Une connexion Internet.
+- Android Studio ou un environnement compatible avec Flutter.
+- Une connexion Internet pour récupérer les données depuis l'API.
 
-### Installation
-
-Cloner le dépôt :
+### 2. Récupération du projet
 
 ```bash
 git clone URL_DU_DEPOT
-```
-
-Accéder au projet :
-
-```bash
 cd travel_explorer
 ```
 
-Installer les dépendances :
+### 3. Installation des dépendances
 
 ```bash
 flutter pub get
 ```
 
-### Configuration de la clé API
-
-L'application utilise une clé API REST Countries.
-
-Pour éviter d'intégrer cette clé directement dans le code source, elle est transmise au lancement avec une variable de compilation :
+### 4. Lancement de l'application
 
 ```bash
-flutter run --dart-define=RC_API_KEY=VOTRE_CLE_API
+flutter run
 ```
 
-Remplacer `VOTRE_CLE_API` par sa propre clé.
+## 🔧 Corrections et améliorations
 
-### Lancer sur Chrome
+Les dernières corrections apportées concernent principalement :
 
-```bash
-flutter run -d chrome --dart-define=RC_API_KEY=VOTRE_CLE_API
-```
+- La récupération des données depuis l'API Flagdex.
+- Le traitement et l'extraction de la liste des pays depuis le JSON.
+- La génération des URL des drapeaux au format PNG.
+- La correction de l'affichage des drapeaux dans l'application.
+- L'amélioration de la gestion des erreurs lors des requêtes HTTP.
+- Le classement alphabétique des pays.
 
-## 6. API utilisées
+## 👩‍💻 Développement
 
-### REST Countries
+Projet réalisé dans le cadre d'un travail de développement mobile avec Flutter.
 
-Cette API permet de récupérer les informations des pays :
-
-- Nom du pays.
-- Drapeau.
-- Capitale.
-- Région.
-- Population.
-- Monnaie.
-- Coordonnées géographiques.
-
-Site : https://restcountries.com/
-
-### Open-Meteo
-
-Cette API permet de récupérer les données météorologiques à partir des coordonnées GPS d'un pays.
-
-Informations récupérées :
-
-- Température actuelle.
-- Température ressentie.
-- Humidité relative.
-- Vitesse du vent.
-- Code météorologique.
-
-Site : https://open-meteo.com/
-
-## 7. Tests
-
-Les tests automatisés peuvent être exécutés avec :
-
-```bash
-flutter test
-```
-
-L'analyse statique du code peut être exécutée avec :
-
-```bash
-flutter analyze
-```
-
-## 8. Auteur
-
-Projet réalisé dans le cadre d'un travail pratique de développement mobile avec Flutter.
-
-**Nom du projet :** Travel Explorer  
-**Version :** 1.0.0
-
-## 9. Captures d'écran de l'application
-
-### Écran Explorer
-![Écran Explorer](screenshots/Explore.png)
-
-### Détails d'un pays et météo
-![Détails d'un pays](screenshots/detaille.png)
-
-### Mes voyages
-![Mes voyages](screenshots/My_Trip.png)
-
-### Comparaison de deux pays
-![Comparaison de pays](screenshots/Comparaison.png)
+**Nom du projet :** Explorateur de voyages  
+**Technologies principales :** Flutter et Dart
