@@ -1,4 +1,3 @@
-
 class Country {
   final String name;
   final String flag;
@@ -20,29 +19,65 @@ class Country {
     required this.currency,
   });
 
-  // Transformer les données JSON en objet Country
   factory Country.fromJson(Map<String, dynamic> json) {
-    final names = json['names'] ?? {};
-    final flags = json['flag'] as Map<String, dynamic>? ?? {};
-    final coordinates = json['coordinates'] ?? {};
+    // Nom du pays
+    final name = (json['name'] ?? 'Unknown').toString();
 
-    final capitals = json['capitals'] as List? ?? [];
-    final currencies = json['currencies'] as List? ?? [];
+    // Récupération du drapeau PNG préparé par CountryService
+    final flagData = json['flag'];
+    String flag = '';
+
+    if (flagData is Map) {
+      flag = (flagData['url_png'] ?? '').toString();
+    }
+
+    // Capitale
+    final rawCapital = json['capital'];
+    String capital = 'Unknown';
+
+    if (rawCapital is List && rawCapital.isNotEmpty) {
+      capital = rawCapital.first.toString();
+    } else if (rawCapital is String && rawCapital.isNotEmpty) {
+      capital = rawCapital;
+    }
+
+    // Région
+    final region = (json['region'] ?? 'Unknown').toString();
+
+    // Population
+    final population = (json['population'] as num?)?.toInt() ?? 0;
+
+    // Coordonnées géographiques
+    final latlng = json['latlng'];
+    double latitude = 0.0;
+    double longitude = 0.0;
+
+    if (latlng is List && latlng.length >= 2) {
+      latitude = (latlng[0] as num?)?.toDouble() ?? 0.0;
+      longitude = (latlng[1] as num?)?.toDouble() ?? 0.0;
+    }
+
+    // Monnaie
+    final currencies = json['currencies'];
+    String currency = 'Unknown';
+
+    if (currencies is List && currencies.isNotEmpty) {
+      final firstCurrency = currencies.first;
+
+      if (firstCurrency is Map) {
+        currency = (firstCurrency['code'] ?? 'Unknown').toString();
+      }
+    }
 
     return Country(
-      name: names['common'] ?? 'Unknown',
-      flag: (flags['url_png'] ?? '').toString(),
-      capital: capitals.isNotEmpty
-          ? capitals[0]['name'] ?? 'Unknown'
-          : 'Unknown',
-      region: json['region'] ?? 'Unknown',
-      population: json['population'] ?? 0,
-      latitude: (coordinates['lat'] as num?)?.toDouble() ?? 0.0,
-      longitude: (coordinates['lng'] as num?)?.toDouble() ?? 0.0,
-      currency: currencies.isNotEmpty
-          ? currencies[0]['code'] ?? 'Unknown'
-          : 'Unknown',
+      name: name,
+      flag: flag,
+      capital: capital,
+      region: region,
+      population: population,
+      latitude: latitude,
+      longitude: longitude,
+      currency: currency,
     );
   }
 }
-

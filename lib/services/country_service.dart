@@ -1,74 +1,92 @@
-
 import 'dart:convert';
-import 'package:http/http.dart' as http;
-import '../models/country.dart';
-import 'package:flutter/foundation.dart';
-class CountryService {
-  static const String baseUrl =
-      'https://api.restcountries.com/countries/v5';
 
-  static const String apiKey =
-  String.fromEnvironment('RC_API_KEY');
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+import '../models/country.dart';
+
+class CountryService {
+  static final Uri _countriesUri = Uri.https(
+    'flagdex.net',
+    '/api/v1/countries.json',
+  );
 
   Future<List<Country>> getAllCountries() async {
-
-    if (apiKey.isEmpty) {
-      throw Exception('Clé API manquante.');
-    }
-    debugPrint('Clé API présente : ${apiKey.isNotEmpty}');
-    debugPrint('Longueur de la clé : ${apiKey.length}');
-
-    final List<Country> countries = [];
-
     try {
-      for (int offset = 0; offset < 300; offset += 100) {
-        final url = Uri.parse(
-          '$baseUrl?limit=100&offset=$offset'
-              '&response_fields=names.common,codes.alpha_2,'
-              'flag.url_png,capitals,region,population,'
-              'currencies,coordinates,area.kilometers',
+      final response = await http
+          .get(_countriesUri)
+          .timeout(const Duration(seconds: 20));
+
+      debugPrint('URL Flagdex : $_countriesUri');
+      debugPrint('Statut HTTP : ${response.statusCode}');
+
+      if (response.statusCode != 200) {
+        throw Exception(
+          'Erreur API : ${response.statusCode} - ${response.body}',
         );
+      }
 
-        final response = await http.get(
-          url,
-          headers: {
-            'Authorization': 'Bearer $apiKey',
-          },
-        );
+      final dynamic decoded = jsonDecode(response.body);
+      final List<dynamic> rawList = _extractCountries(decoded);
 
-        if (response.statusCode != 200) {
-          throw Exception(
-            'Erreur API : ${response.statusCode} '
-                '- Réponse : ${response.body}',
-          );
-        }
+      final countries = rawList.whereType<Map<String, dynamic>>().map((item) {
+        // Récupération du code ISO à deux lettres.
+        final iso2 = (item['iso2'] ?? '').toString().trim().toLowerCase();
 
-        final Map<String, dynamic> decoded =
-        jsonDecode(response.body);
+        // Création de l'URL PNG du drapeau.
+        final flagUrl = iso2.isNotEmpty
+            ? 'https://flagcdn.com/w320/$iso2.png'
+            : '';
 
-        final List<dynamic> objects =
-        decoded['data']['objects'];
+        // Copie des données originales.
+        final countryData = Map<String, dynamic>.from(item);
 
-        debugPrint('Nom du premier pays : ${objects.first['names']}');
-        debugPrint('Données du drapeau : ${objects.first['flag']}');
+        // Remplacement du drapeau SVG par le drapeau PNG.
+        countryData['flag'] = {
+          'url_png': flagUrl,
+          'url_svg': '',
+          'emoji': item['flagEmoji'] ?? '',
+        };
 
-        countries.addAll(
-          objects.map(
-                (json) => Country.fromJson(json),
-          ),
-        );
-        debugPrint('Drapeau récupéré : ${countries.last.flag}');
-        debugPrint('URL du premier drapeau : ${countries.first.flag}');
+        return Country.fromJson(countryData);
+      }).toList();
 
-        final bool hasMore =
-            decoded['data']['meta']['more'] == true;
+      // Classement alphabétique.
+      countries.sort((a, b) => a.name.compareTo(b.name));
 
-        if (!hasMore) break;
+      debugPrint('Nombre de pays chargés : ${countries.length}');
+
+      if (countries.isNotEmpty) {
+        debugPrint('Premier pays : ${countries.first.name}');
+        debugPrint('Premier drapeau PNG : ${countries.first.flag}');
       }
 
       return countries;
     } catch (e) {
+      debugPrint('Erreur Flagdex : $e');
       throw Exception('Impossible de charger les pays : $e');
     }
+  }
+
+  List<dynamic> _extractCountries(dynamic decoded) {
+    // Cas 1 : le JSON contient directement une liste.
+    if (decoded is List) {
+      return decoded;
+    }
+
+    // Cas 2 : la liste est dans un objet JSON.
+    if (decoded is Map<String, dynamic>) {
+      for (final key in ['countries', 'data', 'items']) {
+        final value = decoded[key];
+
+        if (value is List) {
+          return value;
+        }
+      }
+    }
+
+    throw Exception(
+      'Format JSON Flagdex inattendu : liste des pays introuvable.',
+    );
   }
 }
