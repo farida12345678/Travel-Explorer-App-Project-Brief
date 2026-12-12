@@ -2,65 +2,72 @@
 
 # Journal d'utilisation de l'intelligence artificielle
 
-## 1. Présentation
+## Projet : Travel Explorer
 
-Durant le développement de l'application **Travel Explorer**, j'ai utilisé ChatGPT comme outil d'assistance pour comprendre certaines notions, résoudre des problèmes techniques et améliorer progressivement mon code.
+Ce fichier présente les différentes interventions de l'intelligence artificielle utilisées pour accompagner le développement et l'amélioration de l'application mobile **Travel Explorer**.
 
-L'intelligence artificielle a été utilisée comme un support d'apprentissage. Les fonctionnalités ont été intégrées, testées et vérifiées dans mon environnement de développement.
+## 1. Assistance au développement Flutter
 
-## 2. Utilisations de l'intelligence artificielle
+L'intelligence artificielle a été utilisée pour :
+- Comprendre et organiser la structure du projet Flutter.
+- Expliquer le fonctionnement de certains widgets Flutter.
+- Améliorer et corriger certaines parties du code.
+- Faciliter la compréhension des méthodes et des propriétés utilisées dans l'application.
 
-### Compréhension et apprentissage
-- Comprendre l'organisation d'un projet Flutter.
-- Comprendre le fonctionnement des API REST.
-- Apprendre à utiliser Provider pour gérer l'état de l'application.
-- Comprendre la sauvegarde locale avec SharedPreferences.
-- Comprendre les appels HTTP et le traitement des réponses JSON.
+## 2. Intégration et utilisation de l'API REST
 
-### Assistance au développement
-- Obtenir de l'aide pour structurer les modèles Country et Weather.
-- Comprendre l'intégration de REST Countries.
-- Comprendre l'intégration de l'API Open-Meteo.
-- Améliorer la gestion des favoris.
-- Développer la comparaison de deux pays et de leurs données météorologiques.
+Une API REST a été intégrée afin de récupérer les informations des pays et de les afficher dans l'application.
 
-### Résolution des problèmes
-- Analyser les erreurs rencontrées pendant le développement.
-- Comprendre les problèmes liés aux dépendances et aux imports.
-- Corriger les avertissements détectés avec `flutter analyze`.
-- Vérifier le fonctionnement des tests avec `flutter test`.
+**API utilisée :**
+- Nom : Flagdex
+- Endpoint : `https://flagdex.net/api/v1/countries.json`
+- Format des données : JSON
 
-### Documentation
-- Obtenir de l'aide pour rédiger le README.
-- Organiser la documentation technique du projet.
+L'assistance de l'IA a permis de :
+- Comprendre le fonctionnement des requêtes HTTP.
+- Récupérer les données provenant de l'API REST.
+- Comprendre le traitement des données JSON.
+- Corriger les problèmes rencontrés lors de la récupération des données.
+- Améliorer l'intégration des informations des pays dans l'application Flutter.
 
-## 3. Outils utilisés
+## 3. Correction de l'affichage des drapeaux
 
-| Outil | Utilisation |
-|---|---|
-| ChatGPT | Explications, assistance au code et débogage |
-| Android Studio | Édition et développement |
-| Flutter | Création de l'application |
-| Dart | Programmation |
-| Git et GitHub | Gestion des versions du projet |
+Des corrections ont été apportées au chargement et à l'affichage des drapeaux des pays.
 
-## 4. Vérification du travail
+Les modifications comprennent :
+- L'utilisation d'URL d'images PNG provenant de FlagCDN à partir du code ISO à deux lettres du pays.
+- La correction des problèmes liés à l'affichage de certains drapeaux.
+- L'ajout d'un indicateur de chargement avec `CircularProgressIndicator`.
+- L'utilisation de `errorBuilder` pour afficher une icône de remplacement en cas d'erreur.
+- L'utilisation de `BoxFit.contain` pour afficher les drapeaux sans les couper.
 
-Les suggestions de l'intelligence artificielle ont été examinées et adaptées au projet.
+## 4. Modifications de l'interface utilisateur
 
-Les fonctionnalités ont été testées progressivement dans l'environnement Flutter.
+L'interface de l'application a également été modifiée.
 
-Les commandes suivantes ont notamment été utilisées :
+Les changements comprennent :
+- La suppression de la barre de navigation inférieure (`bottomNavigationBar`).
+- La suppression de la méthode `_bottomAction`, devenue inutile.
+- Le maintien des accès aux fonctionnalités Comparer et Mes voyages dans la barre supérieure (`AppBar`).
+- La conservation des fonctionnalités de recherche, de filtrage par région, de consultation des détails des pays et de gestion des favoris.
 
-```bash
-flutter analyze
-flutter test
-```
+## 5. Compréhension et apprentissage du code
 
-Les tests du modèle Country ont été exécutés avec succès.
+L'IA a également servi d'outil pédagogique pour expliquer plusieurs éléments du code, notamment :
+- `Image.network()` : affichage d'une image depuis Internet.
+- `BoxFit.contain` : adaptation de l'image sans déformation ni découpage.
+- `errorBuilder` : gestion des erreurs de chargement.
+- `loadingBuilder` : personnalisation de l'affichage pendant le chargement.
+- `CircularProgressIndicator` : indication visuelle du chargement.
 
-## 5. Bilan
+## 6. Rôle de l'intelligence artificielle
 
-L'utilisation de ChatGPT m'a aidé à mieux comprendre Flutter, les API, la gestion de l'état et la résolution des erreurs.
+L'intelligence artificielle a été utilisée comme un outil d'assistance pour :
+- Proposer des pistes de correction.
+- Expliquer les erreurs et les fonctionnalités du code.
+- Accompagner l'intégration de l'API REST.
+- Améliorer l'affichage et l'organisation de l'interface.
 
-Cette assistance m'a permis de progresser étape par étape tout en développant et en testant moi-même l'application Travel Explorer.
+Les modifications proposées ont été étudiées et intégrées dans le projet selon les besoins.
+
+**Remarque :** l'IA a été utilisée comme aide au développement et à l'apprentissage. Elle ne remplace pas la compréhension, la vérification et les tests réalisés sur le projet.
